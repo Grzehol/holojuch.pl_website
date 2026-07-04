@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grzegorz Hołojuch — Fractional Sales Director</title>
+  <meta name="description" content="15 lat sprzedaży B2B w branżach technicznych. Pomagam firmom budować skuteczną sprzedaż na rynku polskim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --card:    #181818;
+      --border:  #2a2a2a;
+      --white:   #f5f4f0;
+      --muted:   #888888;
+      --accent:  #e8c547;   /* warm gold */
+      --display: 'Bebas Neue', 'Arial Black', sans-serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--black);
+      color: var(--white);
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4vw;
+      background: linear-gradient(to bottom, rgba(10,10,10,.95) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: .72rem;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-family: var(--mono); font-size: .72rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--black) !important;
+      background: var(--accent);
+      padding: .5rem 1.2rem;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-photo {
+      background: #1a1a1a url('photo-hero.jpg') center/cover no-repeat;
+      position: relative;
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--black) 100%);
+    }
+    /* Placeholder until real photo */
+    .hero-photo-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 50%, #1a1a1a 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .hero-photo-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 50%, var(--black) 100%);
+    }
+    .photo-hint {
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: #444; text-align: center; z-index: 1;
+    }
+    .hero-content {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 6vw 8vh 4vw;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: .95; letter-spacing: .02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub {
+      font-size: .95rem; color: var(--muted);
+      max-width: 38ch; line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: var(--mono); font-size: .75rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      background: var(--accent); color: var(--black);
+      padding: .85rem 2rem; text-decoration: none;
+      transition: opacity .2s; font-weight: 500;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-ghost {
+      font-family: var(--mono); font-size: .75rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--muted);
+      padding: .85rem 2rem; text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+
+    /* ── STATS BAR ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 2rem 2.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1; color: var(--white);
+      display: block; margin-bottom: .3rem;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SHARED SECTION ── */
+    section { padding-block: clamp(4rem, 8vw, 7rem); }
+    .section-inner { max-width: 1200px; margin-inline: auto; padding-inline: 4vw; }
+
+    .eyebrow {
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem; display: block;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1; letter-spacing: .02em;
+      margin-bottom: 1.5rem;
+    }
+    .section-body { color: var(--muted); max-width: 55ch; line-height: 1.75; }
+
+    /* ── O MNIE ── */
+    .about { background: var(--dark); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem); align-items: center;
+    }
+    .about-img {
+      aspect-ratio: 4/5;
+      background: #1e1e1e;
+      position: relative; overflow: hidden;
+    }
+    .about-img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #222 0%, #1a1a1a 100%);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 2rem;
+    }
+    .about-img-placeholder span {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .12em; text-transform: uppercase; color: #3a3a3a;
+    }
+    .about-quote {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      line-height: 1.1; color: var(--white);
+      margin-bottom: 1.5rem; letter-spacing: .02em;
+    }
+    .about-quote em { color: var(--accent); font-style: normal; }
+    .about-text { color: var(--muted); line-height: 1.75; margin-bottom: 1rem; font-size: .95rem; }
+    .industries {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem;
+    }
+    .industry-tag {
+      font-family: var(--mono); font-size: .68rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem .9rem;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+
+    /* ── USŁUGI ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 2.4rem 2rem;
+      transition: background .2s;
+    }
+    .service-card:hover { background: #1f1f1f; }
+    .service-num {
+      font-family: var(--display); font-size: 4rem;
+      line-height: 1; color: var(--border);
+      display: block; margin-bottom: 1rem;
+      transition: color .2s;
+    }
+    .service-card:hover .service-num { color: var(--accent); }
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 1.5rem; letter-spacing: .02em;
+      margin-bottom: .7rem; color: var(--white);
+    }
+    .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── DLA KOGO ── */
+    .fit { background: var(--dark); }
+    .fit-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem); align-items: start;
+      margin-top: 3rem;
+    }
+    .fit-list { display: flex; flex-direction: column; gap: 0; }
+    .fit-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .fit-item:first-child { border-top: 1px solid var(--border); }
+    .fit-arrow {
+      font-family: var(--mono); color: var(--accent);
+      font-size: .8rem; flex-shrink: 0; margin-top: .2rem;
+    }
+    .fit-text { font-size: .93rem; color: var(--muted); line-height: 1.6; }
+    .fit-text strong { color: var(--white); font-weight: 500; }
+    .fit-cta-box {
+      background: var(--card);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+    .fit-cta-box p {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.1; letter-spacing: .02em;
+      margin-bottom: 1.2rem;
+    }
+    .fit-cta-box .sub { font-family: var(--body); font-size: .9rem; color: var(--muted); margin-bottom: 1.8rem; }
+
+    /* ── KONTAKT ── */
+    .contact { background: var(--black); border-top: 1px solid var(--border); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem); align-items: start;
+    }
+    .contact-title {
+      font-family: var(--display);
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: .95; letter-spacing: .02em;
+      color: var(--white);
+    }
+    .contact-title span { color: var(--accent); display: block; }
+    .contact-note { color: var(--muted); font-size: .9rem; margin-top: 1.2rem; line-height: 1.7; }
+    .contact-links { display: flex; flex-direction: column; gap: 1px; margin-top: 3rem; }
+    .contact-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.3rem 1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      text-decoration: none; color: var(--white);
+      transition: background .2s, border-color .2s;
+      gap: 1rem;
+    }
+    .contact-link:hover { background: #1f1f1f; border-color: var(--accent); }
+    .contact-link-label {
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .contact-link-value { font-weight: 500; font-size: .95rem; }
+    .contact-link-arrow { color: var(--accent); font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-family: var(--mono); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-photo { min-height: 50vh; }
+      .hero-photo::after { background: linear-gradient(to top, var(--black) 0%, transparent 60%); }
+      .hero-content { padding: 3rem 6vw 6vh; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .about-grid, .fit-grid, .contact-inner { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="/">Grzegorz Hołojuch</a>
+    <ul class="nav-links">
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#dla-kogo">Dla kogo</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-photo">
+      <div class="hero-photo-placeholder">
+        <p class="photo-hint">← Twoje zdjęcie<br/>dodamy później</p>
+      </div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Fractional Sales Director &amp; B2B Sales Consultant</p>
+      <h1>Grzegorz<br/>Hołojuch</h1>
+      <p class="hero-sub">
+        15 lat sprzedaży B2B w branżach technicznych. Buduję sprzedaż tam, gdzie nie ma gotowych lejków.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#kontakt">Umów rozmowę</a>
+        <a class="btn-ghost" href="#uslugi">Co robię</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">15<span>+</span></span>
+      <span class="stat-label">lat w sprzedaży B2B</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5<span>+</span></span>
+      <span class="stat-label">branż technicznych</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0</span>
+      <span class="stat-label">gotowych lejków na starcie</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">30<span>'</span></span>
+      <span class="stat-label">wystarczy by zacząć</span>
+    </div>
+  </div>
+
+  <!-- O MNIE -->
+  <section class="about" id="o-mnie">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img">
+          <div class="about-img-placeholder">
+            <span>Zdjęcie — wkrótce</span>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">O mnie</span>
+          <p class="about-quote">Buduję sprzedaż tam, gdzie nie ma <em>gotowych lejków.</em></p>
+          <p class="about-text">
+            Przez 15 lat pracowałem z firmami z obszaru druku 3D, kompozytów wzmacnianych włóknem 
+            szklanym i węglowym (GFRP/CFRP), barier przemysłowych i systemów bezpieczeństwa, 
+            materiałów budowlanych oraz nieruchomości komercyjnych.
+          </p>
+          <p class="about-text">
+            Potrafię rozmawiać z inżynierem, procurement managerem i członkiem zarządu — 
+            i dostosować argumenty do każdego z nich. Zarządzałem zespołami handlowymi, 
+            otwierałem nowe rynki i segmenty — w Polsce i z partnerami zagranicznymi.
+          </p>
+          <div class="industries">
+            <span class="industry-tag">Druk 3D / Additive</span>
+            <span class="industry-tag">Kompozyty GFRP / CFRP</span>
+            <span class="industry-tag">Bezpieczeństwo przemysłowe</span>
+            <span class="industry-tag">Materiały budowlane</span>
+            <span class="industry-tag">Nieruchomości komercyjne</span>
+            <span class="industry-tag">B2B techniczny</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USŁUGI -->
+  <section id="uslugi">
+    <div class="section-inner">
+      <span class="eyebrow">Usługi</span>
+      <h2 class="section-title">Czym mogę<br/>Ci pomóc</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <h3>Wejście na rynek polski</h3>
+          <p>Znam realia — nie tylko tłumaczę broszury. Pomagam firmom zagranicznym otworzyć sprzedaż w Polsce bez kosztownych błędów procesowych i kulturowych.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <h3>Budowa procesu sprzedaży</h3>
+          <p>Reset lub budowa od zera: kwalifikacja leadów, skrócenie cyklu sprzedaży, pipeline management. Szybko i bez korporacyjnej biurokracji.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3>Fractional Sales Director</h3>
+          <p>Dyrektor Sprzedaży bez etatu. Raportuję do zarządu, buduję strategię i egzekutuję ją — przez tyle godzin, ile faktycznie potrzebujesz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DLA KOGO -->
+  <section class="fit" id="dla-kogo">
+    <div class="section-inner">
+      <span class="eyebrow">Dla kogo</span>
+      <h2 class="section-title">Współpraca<br/>ma sens gdy…</h2>
+      <div class="fit-grid">
+        <div class="fit-list">
+          <div class="fit-item">
+            <span class="fit-arrow">→</span>
+            <p class="fit-text"><strong>Wchodzisz na rynek polski</strong> i potrzebujesz kogoś, kto zna realia sprzedaży technicznej — nie tylko języka.</p>
+          </div>
+          <div class="fit-item">
+            <span class="fit-arrow">→</span>
+            <p class="fit-text"><strong>Rośniesz, ale nie jesteś gotowy</strong> na pełnoetatowego Dyrektora Sprzedaży — i nie chcesz przepłacać.</p>
+          </div>
+          <div class="fit-item">
+            <span class="fit-arrow">→</span>
+            <p class="fit-text"><strong>Chcesz zbudować lub zresetować proces sprzedaży</strong> — szybko, mierzalnie, bez korporacyjnego bałaganu.</p>
+          </div>
+          <div class="fit-item">
+            <span class="fit-arrow">→</span>
+            <p class="fit-text"><strong>Masz produkt techniczny</strong> i klientów, którzy potrzebują wyjaśnienia — nie tylko oferty cenowej.</p>
+          </div>
+        </div>
+        <div class="fit-cta-box">
+          <p>Jeżeli zastanawiasz się czy możemy współpracować — napisz.</p>
+          <p class="sub">30 minut rozmowy wystarczy, żeby ocenić czy to ma sens dla obu stron.</p>
+          <a class="btn-primary" href="#kontakt">Umów rozmowę</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="section-inner">
+      <div class="contact-inner">
+        <div>
+          <h2 class="contact-title">Porozmawiajmy.<br/><span>30 minut.</span></h2>
+          <p class="contact-note">
+            Napisz bezpośrednio na LinkedIn lub przez e-mail. 
+            Krótka rozmowa wystarczy, żeby ocenić, czy to ma sens dla obu stron.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.linkedin.com/in/holojuch" target="_blank" rel="noopener">
+            <div>
+              <p class="contact-link-label">LinkedIn</p>
+              <p class="contact-link-value">linkedin.com/in/holojuch</p>
+            </div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a class="contact-link" href="mailto:grzegorz@holojuch.pl">
+            <div>
+              <p class="contact-link-label">Email</p>
+              <p class="contact-link-value">grzegorz@holojuch.pl</p>
+            </div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Grzegorz Hołojuch · holojuch.pl</p>
+    <p>Fractional Sales Director &amp; B2B Sales Consultant</p>
+  </footer>
+
+</body>
+</html>
